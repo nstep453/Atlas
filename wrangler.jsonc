@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "atlas-sat",
+  "main": "atlas-src/atlas-worker.js",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./atlas-public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": { "MODEL": "claude-haiku-5-5" },
+  "observability": { "enabled": true }
+}
