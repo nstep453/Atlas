@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ATLAS – SAT Study</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#0f1b2d;--mut:#5b6b7f;--pri:#0b3d91;--pri2:#e8eef9;--ac:#0e8f80;--ok:#0e8f80;--warn:#b7791f;--line:#dde3ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a111f;--card:#111b2e;--ink:#e8edf5;--mut:#93a3b8;--pri:#6ea8ff;--pri2:#16243d;--ac:#3cc9b6;--ok:#3cc9b6;--warn:#e3a94b;--line:#23324b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0a111f;--card:#111b2e;--ink:#e8edf5;--mut:#93a3b8;--pri:#6ea8ff;--pri2:#16243d;--ac:#3cc9b6;--ok:#3cc9b6;--warn:#e3a94b;--line:#23324b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.logo b{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em;margin:.2em 0}
+.w{max-width:1080px;margin:auto;padding:20px;display:grid;grid-template-columns:220px 1fr;gap:0 28px;align-items:start}
+header{grid-row:1/99;position:sticky;top:calc(20px + env(safe-area-inset-top,0px))}
+.logo{display:flex;gap:10px;align-items:center;margin-bottom:22px}.logo b{font-size:22px;letter-spacing:.14em;display:block;line-height:1}
+.logo small{display:block;color:var(--mut);font-size:11.5px;margin-top:3px}
+.mk{width:38px;height:38px;border-radius:10px;background:var(--pri);color:#fff;display:grid;place-items:center;font:700 20px Georgia,serif}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;color:var(--mut);font-weight:500;border-left:3px solid transparent;border-radius:0 8px 8px 0}
+nav button:hover{background:var(--pri2);color:var(--ink)}nav button.on{background:var(--pri2);color:var(--pri);border-left-color:var(--pri);font-weight:600}
+.v{display:none;grid-column:2;min-width:0}.v.on{display:block}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;font-weight:500;transition:.15s}
+button:hover{border-color:var(--pri)}button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+button.p{background:var(--pri);color:#fff;border-color:var(--pri)}button.p:hover{filter:brightness(1.1)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(15,27,45,.04)}
+.hero{background:linear-gradient(135deg,#0b2a63,#0b3d91 60%,#0e8f80);color:#fff;border-radius:16px;padding:32px;margin-bottom:12px}
+.hero h1{font-size:34px;margin:.1em 0 .3em}.hero p{max-width:560px;opacity:.92;margin:0 0 16px}.hero .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;opacity:.75;margin:0}
+.hero button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}.hero button.p{background:#fff;color:#0b2a63;border-color:#fff}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g4{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat{margin:0}.stat .n{font:700 30px Georgia,serif;display:block;line-height:1.1}.stat small{color:var(--mut);display:block;margin-bottom:8px}
+.sh{margin:22px 0 4px;font-size:20px}.m{color:var(--mut);font-size:14px}
+.bar{height:6px;background:var(--pri2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);transition:width .5s}
+.vid{display:flex;gap:14px;align-items:center}.play{flex:none;width:92px;height:62px;border-radius:8px;background:linear-gradient(135deg,var(--pri),var(--ac));display:grid;place-items:center}
+.play:after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.03em;padding:3px 9px;border-radius:99px;background:var(--pri2);color:var(--pri);margin:0 6px 4px 0}
+.chip.known,.chip.done{background:var(--ok);color:#fff}
+.u{border-left:4px solid var(--line)}.u.t5{border-left-color:var(--pri)}.u.t4{border-left-color:color-mix(in srgb,var(--pri) 70%,transparent)}.u.t3{border-left-color:color-mix(in srgb,var(--pri) 45%,transparent)}.u.t2{border-left-color:color-mix(in srgb,var(--pri) 25%,transparent)}
+.u h3{font-size:19px}.u.hl{outline:2px solid var(--ac)}
+.hack{border-left:3px solid var(--ac);background:var(--pri2);padding:10px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14.5px}
+textarea,input,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea:focus,input:focus,select:focus{outline:2px solid color-mix(in srgb,var(--pri) 40%,transparent);border-color:var(--pri)}
+.r{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.r>*{width:auto}
+.msg{padding:10px 14px;border-radius:12px;margin:8px 0;white-space:pre-wrap;max-width:88%}
+.msg.u{background:var(--pri);color:#fff;margin-left:auto;border-bottom-right-radius:3px}.msg.a{background:var(--pri2);border-bottom-left-radius:3px}
+#chat{min-height:180px;max-height:52vh;overflow-y:auto;padding:4px}
+canvas#cv{width:100%;height:auto;background:var(--bg);border-radius:8px;border:1px solid var(--line)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:10px;transition:.35s;z-index:10;max-width:90%;text-align:center;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast.s{transform:translate(-50%,0)}
+img.t{max-width:100%;max-height:220px;border-radius:8px;margin-top:6px;border:1px solid var(--line)}
+a{color:var(--pri)}code{background:var(--pri2);padding:1px 6px;border-radius:5px;font-size:13.5px}
+@media(max-width:760px){.w{grid-template-columns:1fr;gap:12px;padding:14px}header{position:static;grid-row:auto}.logo{margin-bottom:10px}nav{flex-direction:row;overflow-x:auto}nav button{white-space:nowrap;border-left:0;border-radius:8px}.v{grid-column:1}.hero{padding:22px}.hero h1{font-size:27px}}
+.goal{display:flex;gap:30px;flex-wrap:wrap;align-items:flex-end;margin:10px 0 12px}.goal .big{font:700 76px/1 Georgia,serif}.goal small{display:block;opacity:.75;text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;margin-bottom:4px}.goal .mid{font:600 20px Georgia,serif}
+#toast{z-index:30}#ob{position:fixed;inset:0;background:rgba(10,17,31,.75);z-index:20;display:none;place-items:center;padding:16px;overflow:auto}.obc{background:var(--card);border-radius:16px;max-width:600px;width:100%;padding:28px;max-height:94vh;overflow:auto}
+.obc ol,.obc ul{padding-left:20px}.obc li{margin:8px 0}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--ac);margin:0;font-weight:600}.obc label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}.dots{color:var(--pri);letter-spacing:4px;margin-bottom:6px}
+.lb{text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;color:var(--mut);display:block;margin-bottom:4px}.bn{font:700 44px/1.1 Georgia,serif;color:var(--pri)}
+.strip{display:flex;gap:6px;margin-top:10px}.dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--pri2);color:var(--mut)}.dot.f{background:var(--ac);color:#fff}
+.qt{font:italic 19px/1.4 Georgia,serif;margin:4px 0}#studied,#quote,#tip{margin:0}
+#ls{position:fixed;inset:0;background:rgba(10,17,31,.75);z-index:20;display:none;place-items:center;padding:16px}.lsc{background:var(--card);border-radius:16px;max-width:720px;width:100%;max-height:94vh;overflow:auto;padding:26px}
+.les p,.les li{margin:8px 0}.les ul{padding-left:20px}.ex{background:var(--pri2);border-radius:8px;padding:10px 12px;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;line-height:1.4}.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.no{border-color:#c0392b;background:rgba(192,57,43,.14)}#fx{z-index:40}
+
+.bar i{width:0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 400px at 85% -5%,color-mix(in srgb,var(--ac) 18%,transparent),transparent 70%),radial-gradient(500px 400px at -5% 100%,color-mix(in srgb,var(--pri) 14%,transparent),transparent 70%);animation:drift 22s ease-in-out infinite alternate}
+.v.on>*{animation:up .5s both}.v.on>*:nth-child(2){animation-delay:.06s}.v.on>*:nth-child(3){animation-delay:.12s}.v.on>*:nth-child(4){animation-delay:.18s}.v.on>*:nth-child(5){animation-delay:.24s}.v.on>*:nth-child(n+6){animation-delay:.3s}
+#lsb>*{animation:up .35s both}
+.hero{position:relative;overflow:hidden}.hero>*{position:relative;z-index:1}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(38px);opacity:.38;animation:float 9s ease-in-out infinite;z-index:0}
+.hero::before{width:240px;height:240px;background:#3cc9b6;right:-50px;top:-70px}.hero::after{width:200px;height:200px;background:#6ea8ff;left:30%;bottom:-100px;animation-delay:-4s}
+.lv{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:0 0 14px}
+button{transition:transform .15s,border-color .15s,filter .15s}button:hover{transform:translateY(-1px)}button:active{transform:scale(.96)}nav button:hover{transform:none}
+.c,.mk{transition:transform .2s,box-shadow .2s}.stat:hover,.u:hover,#studied:hover,#quote:hover,#tip:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,27,45,.1)}
+.logo{cursor:pointer}.mk{transition:transform .6s}.logo:hover .mk{transform:rotate(360deg)}.play{transition:transform .2s}.vid:hover .play{transform:scale(1.07)}
+.dot.f{animation:pop .5s both}.opt.ok{animation:pop .4s}.opt.no{animation:shake .4s}.flash{animation:flash 1.1s}
+.msg{animation:up .3s both}.typing::after{content:"";animation:dots 1.2s steps(1) infinite}
+.fly{position:fixed;top:calc(84px + env(safe-area-inset-top,0px));right:28px;z-index:50;font-weight:700;font-size:22px;color:var(--ac);background:var(--card);padding:6px 14px;border-radius:99px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.15);pointer-events:none;animation:flyup 1.3s ease-out forwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes drift{to{transform:translate(-2%,2%) scale(1.06)}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,24px)}}
+@keyframes pop{0%{transform:scale(.88)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 70%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+@keyframes flyup{0%{opacity:0;transform:translateY(20px)}15%{opacity:1}100%{opacity:0;transform:translateY(-44px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><canvas id="fx"></canvas><div id="toast"></div>
+<div class="w">
+<header><div class="logo"><span class="mk">A</span><div><b>ATLAS</b><small>Adaptive SAT preparation</small></div></div>
+<div class="lv"><div class="r" style="justify-content:space-between;margin:0"><b id="hn"></b><span class="m" id="lvx"></span></div><div class="m" id="lvn" style="margin:2px 0 6px"></div><div class="bar"><i id="lvb"></i></div></div><nav><button data-v="home">Home</button><button data-v="learn" data-s="E">English</button><button data-v="learn" data-s="M">Math</button><button data-v="journal">Mistake Journal</button><button data-v="mentor">AI Mentor</button></nav></header>
+
+<section class="v" id="home">
+<div class="hero"><p class="eyebrow" id="eb">Digital SAT preparation</p><div class="goal" id="goal"></div><h1 id="gh">Study in order of impact.</h1><p id="gp"></p><div class="r"><button class="p" id="next"></button><button data-go="journal">Log a practice test</button><button data-act="goal">Edit goal</button><button data-act="tour">Take the tour</button></div></div>
+<div class="g4"><div class="c stat"><span class="n" id="sE"></span><small>English progress</small><div class="bar"><i id="pE"></i></div></div><div class="c stat"><span class="n" id="sM"></span><small>Math progress</small><div class="bar"><i id="pM"></i></div></div><div class="c stat"><span class="n" id="sK"></span><small>Units mastered (skipped)</small></div><div class="c stat"><span class="n" id="sJ"></span><small>Mistakes logged</small></div></div>
+<div class="g"><div class="c" id="studied"></div><div class="c" id="quote"></div><div class="c" id="tip"></div></div>
+<h2 class="sh">Start here: two videos worth your time</h2>
+<div class="g"><div class="c vid"><div class="play"></div><div><b>SAT summary, part 1</b><p class="m" style="margin:2px 0 6px">A big-picture overview. Watch before you begin.</p><a href="https://www.youtube.com/watch?v=HcG867qFZ5A&amp;t=6s" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div>
+<div class="c vid"><div class="play"></div><div><b>SAT summary, part 2</b><p class="m" style="margin:2px 0 6px">Reinforces strategy and pacing.</p><a href="https://www.youtube.com/watch?v=wLTbifAiT3Y" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div></div>
+<div class="c"><b>Recommended channel</b><p class="m" style="margin:4px 0 0">Both videos come from a channel we recommend following in full. Its other SAT lessons pair well with any unit here. Open either video and subscribe.</p></div></section>
+
+<section class="v" id="learn"><h2 id="lh"></h2><div class="g4" id="lsum"></div><div class="r" id="subtabs" style="display:none"><button data-sub="units">Math units</button><button data-sub="lab">Desmos Lab</button></div><p class="m">Ordered by impact: top units move your score the most. Not sure whether to skip? Read each “Skip if” line, or ask the Mentor.</p><div id="units"></div><div class="c" id="tip2"></div><div id="labbox" style="display:none">
+<div class="c"><h3>Desmos Lab</h3><p class="m">The digital SAT includes a built-in Desmos graphing calculator. Practice on the real one, then use the regression tool below to see what Desmos is doing.</p>
+<a href="https://www.desmos.com/calculator" target="_blank" rel="noopener"><button class="p">Open Desmos ↗</button></a></div>
+<div class="c"><h3>Desmos hacks</h3>
+<div class="hack"><b>Solve by graphing:</b> type each side of an equation as its own line (<code>y=2x+3</code>, <code>y=-x+9</code>) and tap the intersection. Works for systems, quadratics and exponentials.</div>
+<div class="hack"><b>Sliders:</b> type <code>y=ax+b</code> and click “add slider”. Drag to match a graph or to see how a parameter changes it.</div>
+<div class="hack"><b>Tables:</b> click + → table, enter x₁, y₁ data. Name the columns x₁ and y₁.</div>
+<div class="hack"><b>Regression:</b> in a new line type <code>y₁~mx₁+b</code> (linear), <code>y₁~ax₁^2+bx₁+c</code> (quadratic) or <code>y₁~a·b^x₁</code> (exponential). The panel shows the parameters and R². Type <code>~</code> for the tilde.</div>
+<div class="hack"><b>Read the model:</b> slope = rate of change per x; y-intercept = starting value; b in an exponential = growth factor per step. R² near 1 means a strong fit, and the SAT asks which model fits best.</div>
+<div class="hack"><b>Extra:</b> click a vertex or zero to get its coordinates; use <code>x=5</code> for vertical lines; zoom with the wrench icon; check answers by plugging them back in.</div></div>
+<div class="c"><h3>Regression practice tool</h3><p class="m">Enter points as “x,y” one per line, then pick a model.</p>
+<div class="r" style="align-items:stretch"><textarea id="pts" rows="6" style="flex:1;min-width:150px">1,3.1
+2,5.2
+3,6.8
+4,9.1
+5,11.2</textarea><div><select id="mod"><option value="lin">Linear</option><option value="quad">Quadratic</option><option value="exp">Exponential</option></select><button class="p" id="fit" style="margin-top:8px">Fit model</button><input id="px" placeholder="Predict y at x=" style="margin-top:8px"></div></div>
+<p id="out" style="font-weight:600"></p><canvas id="cv" width="640" height="300"></canvas>
+<p class="m">Exponential uses a log-transform fit; Desmos fits directly, so tiny differences are normal. Try the same data in both.</p></div></div></section>
+
+<section class="v" id="journal">
+<div class="c"><h3>Mistake Journal</h3><p class="m">After a practice test, log your score and each question you missed. Paste the text, or paste/upload a screenshot. ATLAS routes each miss to a unit.</p>
+<div class="r"><select id="jsec"><option value="E">English</option><option value="M">Math</option></select><input id="jscore" placeholder="Section score (e.g. 640)" inputmode="numeric"><select id="junit"></select></div>
+<textarea id="jtext" rows="4" placeholder="Paste the question text here (or Ctrl/Cmd+V a screenshot anywhere on this page)"></textarea>
+<textarea id="jnote" rows="2" placeholder="Why did you miss it? (rushed, didn’t know the rule, misread…)"></textarea>
+<div class="r"><input type="file" id="jfile" accept="image/*"><button class="p" id="jadd">Add to journal</button></div><div id="jprev"></div></div>
+<div id="recs"></div><div id="jlist"></div><div class="c" id="tip3"></div></section>
+
+
+
+<section class="v" id="mentor"><div class="c"><h3>ATLAS Mentor <span class="chip" id="eng">AI tutor</span></h3><p class="m">Your AI tutor and coach. It can see your unit progress and your mistake journal.</p>
+<div id="chat"></div><div class="r"><input id="mi" placeholder="Ask anything: what should I study next?" style="flex:1"><button class="p" id="ms">Send</button></div>
+<div class="r"><button data-q="Look at my progress and mistakes. What should I study next and why?">What’s next?</button><button data-q="Give me a 2-week SAT study plan based on my progress.">2-week plan</button><button data-q="Give me a motivating pep talk and one tip.">Motivate me</button></div></div></section>
+</div>
+<div id="ls"><div class="lsc" id="lsb"></div></div>
+<div id="ob"><div class="obc"><div class="dots" id="obd"></div><div id="obs"></div><div class="r" id="obn" style="justify-content:space-between"></div></div></div>
+<script>
+const U=[
+["E1","E","Sentence Boundaries",5,"Run-ons, fragments and comma splices. Joining sentences with periods, semicolons, colons, dashes, or comma + FANBOYS. The single most tested English skill.","you can quickly tell whether each side of a punctuation mark could stand alone as a sentence.","Cover one side of the punctuation. If both sides could be sentences alone, use a period, semicolon, or comma + FANBOYS, never a bare comma.","semicolon|colon|comma splice|run-on|fragment|independent|dash|punctuation"],
+["E2","E","Verbs & Agreement",5,"Subject–verb agreement, tense consistency, and verb forms (past participles, -ing forms, ‘to’ forms).","you rarely miss agreement questions even with long, interrupted sentences.","Cross out prepositional phrases and interrupters. The subject is never inside them.","verb|tense|agree|subject|singular|plural|was|were|has|have"],
+["E3","E","Commas, Apostrophes & Modifiers",4,"Commas for lists, intros and nonessential info; its/it’s; plural vs. possessive; dangling modifiers; pronoun clarity.","you can explain when commas come in pairs and where modifiers belong.","Nonessential info gets a pair of commas. Test: remove it, and if the sentence still works, use two commas.","comma|apostrophe|possessive|modifier|pronoun|its|nonessential"],
+["E4","E","Transitions & Rhetorical Synthesis",4,"Choosing however, therefore, for example, etc., and using bulleted notes to meet a stated goal.","you predict the logical relationship before reading the choices.","Name the relationship first (contrast, cause, example, addition), then find the word that matches.","transition|however|therefore|moreover|notes|goal|student wants"],
+["E5","E","Words in Context",4,"Picking the word that best fits meaning and tone using clues in the sentence.","you reliably predict a fitting word before looking at the options.","Cover the options, predict your own word, then match. The fanciest word is rarely right.","most logical|word or phrase|context|blank|completes"],
+["E6","E","Command of Evidence",3,"Matching quotes, data tables and graphs to claims; strengthening and weakening arguments.","you can say exactly what a claim needs from its evidence.","Underline the claim. The right answer supports all of it, no more and no less.","evidence|support|claim|graph|table|finding|hypothesis"],
+["E7","E","Central Ideas, Inference & Cross-Text",3,"Main idea vs. detail, logical completion, author purpose, comparing two texts.","you separate main ideas from supporting detail.","Right answers are modest and directly supported. Extreme words (always, never, proves) are usually traps.","main idea|central|inference|text 1|text 2|author|purpose|function"],
+["E8","E","Vocab Roots & Advanced Words",1,"Latin/Greek roots, prefixes and high-frequency words. Lowest impact: do this last.","you already decode unfamiliar words from roots and context.","Learn ten roots (bene, mal, chron, ver, dict, spec, port, rupt, cred, gen) and you can decode hundreds of words.","root|prefix|etymology"],
+["M1","M","Linear Equations, Inequalities & Systems",5,"Solving and interpreting linear equations, slope and intercepts, systems with one, none or infinite solutions, and word problems.","you can set up and solve a two-variable system in under a minute.","No solution means same slope, different intercept. Infinite means identical lines. Always plug answers back in.","linear|equation|solve|system|inequality|slope|intercept|solution"],
+["M2","M","Desmos Power Skills",5,"Graphing to solve, sliders, tables, and regression. Turns many hard questions into quick ones (see the Desmos Lab).","you routinely solve by graphing and read regression output.","If you can graph it, don’t algebra it: graph both sides and click the intersection.","desmos|graph|intersection|regression"],
+["M3","M","Percents, Ratios, Rates & Units",4,"Percent change, discounts, proportions, unit conversion, and rates.","you chain percent changes with multipliers without errors.","Increase by p% means multiply by (1 + p/100). Chain multipliers instead of adding percents.","percent|ratio|rate|unit|proportion|discount|per"],
+["M4","M","Data, Statistics & Probability",4,"Mean, median, standard deviation, scatterplots and lines of best fit, two-way tables, probability, margin of error.","you can interpret a regression line and a two-way table.","The median resists outliers; an outlier moves the mean far more. Standard deviation measures spread.","mean|median|standard deviation|scatterplot|probability|survey|margin|table|best fit"],
+["M5","M","Quadratics & Nonlinear Functions",4,"Factoring, vertex form, the quadratic formula, discriminant, and reading parabolas.","you can pick the right quadratic form for what the question asks.","Vertex form gives the vertex, factored form gives the zeros, standard form gives the y-intercept. Or just graph it.","quadratic|parabola|vertex|factor|zero|discriminant"],
+["M6","M","Exponentials & Function Modeling",3,"Growth and decay, compound interest, function notation, and transformations.","you can write y = a·b^x from a word problem.","a is the start, b > 1 is growth, and 0 < b < 1 is decay. “Every 3 years” puts x/3 in the exponent.","exponential|growth|decay|compound|doubling|function"],
+["M7","M","Geometry & Trigonometry",3,"Area, volume, circles, similar triangles, right-triangle trig, and the reference sheet.","you know the special right triangles and SOHCAHTOA.","sin(x) = cos(90° − x). Formulas are on the reference sheet, so practice using it.","triangle|circle|area|volume|angle|sine|cosine|radius|pythagorean"],
+["M8","M","Advanced Algebra",2,"Polynomials, radicals, rational expressions, complex numbers, and extraneous solutions.","you handle radical and rational equations without sign slip-ups.","Always check radical and rational solutions in the original equation to catch extraneous answers.","polynomial|radical|rational|complex|imaginary|remainder|extraneous"]];
+const PR=["Strong work.","Unit complete. Nice progress.","Well done. Keep the momentum.","That is how mastery builds.","Excellent. On to the next one."];const CL=["#0b3d91","#0e8f80","#e3a94b","#6ea8ff","#ffffff"],TIER={5:"Critical",4:"High",3:"Medium",2:"Low",1:"Lowest"};
+let S;try{S=JSON.parse(localStorage.getItem("atlas1"))}catch(e){}S=S||{st:{},j:[]};
+const save=()=>{try{localStorage.setItem("atlas1",JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let sec="E",sub="units",pend=null;
+const uid=id=>U.find(u=>u[0]==id);
+function toast(t){const e=$("#toast");e.textContent=t;e.className="s";clearTimeout(toast.t);toast.t=setTimeout(()=>e.className="",2600)}
+function pop(msg){toast(msg||PR[Math.random()*PR.length|0].replace(/\.$/,"")+(S.name?", "+S.name:"")+".");const c=$("#fx"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+const P=Array.from({length:110},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*16,vy:-Math.random()*14-3,r:Math.random()*6+3,c:CL[Math.random()*5|0]}));let f=0;
+(function a(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});if(++f<110)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})()}
+function go(v,s,id){if(id)sub="units";$$(".v").forEach(e=>e.classList.toggle("on",e.id==v));if(s)sec=s;$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v&&(!b.dataset.s||b.dataset.s==sec)));
+if(v=="home")home();if(v=="learn")learn(id);if(v=="journal")jr();scrollTo(0,0)}
+$$("nav button").forEach(b=>b.onclick=()=>go(b.dataset.v,b.dataset.s));$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+function prog(s){const l=U.filter(u=>u[1]==s),d=l.filter(u=>S.st[u[0]]).length;return Math.round(100*d/l.length)}
+function nextU(){return U.find(u=>!S.st[u[0]]&&u[3]>=th())||U.find(u=>!S.st[u[0]])}
+function dleft(){return S.g?Math.ceil((new Date(S.g.d+"T00:00:00")-new Date().setHours(0,0,0,0))/864e5):null}
+function gl(){return S.g?`target ${S.g.t}, test date ${S.g.d} (${dleft()} days left), current score ${S.g.c||"unknown"}`:"not set"}
+function th(){return !S.g?1:S.g.t>=1500?1:S.g.t>=1300?2:S.g.t>=1100?3:4}
+function home(){cards();const a=prog("E"),b=prog("M");bar("#pE",a);bar("#pM",b);cu($("#sE"),a,"%");cu($("#sM"),b,"%");cu($("#sK"),Object.values(S.st).filter(v=>v=="known").length);cu($("#sJ"),S.j.length);{const h=new Date().getHours();$("#eb").textContent=(h<12?"Good morning":h<18?"Good afternoon":"Good evening")+(S.name?", "+S.name:"")}
+const n=nextU(),g=S.g,G=$("#goal");$("#next").textContent=n?"Continue: "+n[2]:"All units reviewed";$("#next").onclick=()=>n&&go("learn",n[1],n[0]);
+if(g){const dl=dleft(),left=U.filter(u=>!S.st[u[0]]&&u[3]>=th()).length,wk=Math.max(1,dl/7),w=Math.max(1,Math.round(wk));
+G.innerHTML=`<div><small>Target score</small><div class="big">${g.t}</div></div><div><small>Days until test</small><div class="big">${Math.max(dl,0)}</div></div><div><small>Test date</small><div class="mid">${new Date(g.d+"T00:00:00").toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"})}</div>${g.c?`<small>Current ${g.c} · gap ${g.t-g.c}</small>`:""}</div>`;
+G.querySelectorAll(".big").forEach(e=>cu(e,+e.textContent));$("#gh").textContent=dl<=0?"Test day"+(S.name?", "+S.name:"")+". You’ve got this.":(S.name?S.name+", your":"Your")+" plan to reach "+g.t;
+$("#gp").textContent=dl<=0?"Rest, eat well, and trust your preparation.":(left?`${left} essential unit${left>1?"s":""} remain for your target: about ${Math.ceil(left/wk)} per week over ${w} week${w>1?"s":""}. Lower-priority units are marked optional for you.`:"Every essential unit for your target is covered. Use the Mistake Journal and full practice tests to polish.")+(dl>0&&dl<14?" With under two weeks left, concentrate on Critical units and your logged mistakes.":"")}
+else{G.innerHTML='<button class="p" data-act="goal">Set your target score and test date</button>';$("#gh").textContent=S.name?"Welcome back, "+S.name:"Study in order of impact.";$("#gp").textContent="Set a goal and ATLAS will tailor your plan, pacing and unit priorities."}}
+function learn(hl){cards();$("#lh").textContent=sec=="E"?"English curriculum":"Math curriculum";{const LL=U.filter(u=>u[1]==sec),f=k=>LL.filter(u=>S.st[u[0]]==k).length,sx=(n,t)=>`<div class="c stat"><span class="n">${n}</span><small>${t}</small></div>`;
+$("#lsum").innerHTML=sx(f("done"),"Completed")+sx(f("known"),"Skipped (known)")+sx(LL.filter(u=>!S.st[u[0]]&&u[3]>=th()).length,"Essential remaining")+sx(S.j.filter(j=>j.s==sec).length,"Mistakes logged")}
+const lab=sec=="M"&&sub=="lab";$("#subtabs").style.display=sec=="M"?"flex":"none";$$("[data-sub]").forEach(b=>b.classList.toggle("on",b.dataset.sub==sub));$("#labbox").style.display=lab?"block":"none";$("#units").style.display=lab?"none":"block";$$("[data-sec]").forEach(b=>b.classList.toggle("on",b.dataset.sec==sec));if(lab)return;$$("[data-sec]").forEach(b=>b.classList.toggle("on",b.dataset.sec==sec));const box=$("#units");box.innerHTML="";
+const miss=cnt();
+U.filter(u=>u[1]==sec).forEach(u=>{const s=S.st[u[0]]||"todo",d=document.createElement("div");d.className="c u t"+u[3]+(hl==u[0]?" hl":"");d.id="u"+u[0];if(fl==u[0]){d.classList.add("flash");fl=null}
+d.innerHTML=`<span class="chip ${s}">${s=="known"?"Skipped: I know this":s=="done"?"Completed":"To do"}</span><span class="chip">Priority · ${TIER[u[3]]}</span>${S.g?(u[3]>=th()?'<span class="chip" style="background:var(--ac);color:#fff">Needed for '+S.g.t+'</span>':'<span class="chip">Optional for '+S.g.t+'</span>'):""}${miss[u[0]]?`<span class="chip" style="background:var(--warn);color:#fff">${miss[u[0]]} mistakes logged</span>`:""}
+${S.q&&S.q[u[0]]!=null?`<span class="chip">Quiz best ${S.q[u[0]]}/5</span>`:""}<h3>${u[2]}</h3><p>${u[4]}</p><p class="m"><b>Skip if</b> ${u[5]}</p><div class="hack"><b>Strategy hack</b> · ${u[6]}</div>
+<div class="r"><button class="p" data-a="ls">Lesson &amp; practice</button><button data-a="done">Mark complete</button><button data-a="known">I know this (skip)</button><button data-a="ask">Teach me this</button>${u[0]=="M2"?'<button data-a="lab">Open Desmos Lab</button>':""}${S.st[u[0]]?'<button data-a="reset">Reset</button>':""}</div>`;
+d.onclick=e=>{const a=e.target.dataset.a;if(!a)return;if(a=="ls"){ls(u[0]);return}if(a=="lab"){sub="lab";learn();scrollTo(0,0);return}if(a=="ask"){go("mentor");ask("Teach me the unit “"+u[2]+"”. Start with the core idea, then give me 3 practice questions one at a time.");return}
+if(a=="reset")delete S.st[u[0]];else{S.st[u[0]]=a;pop(a=="known"?"Skipped. Efficient studying.":null)}if(a=="done")xp(50,"d"+u[0]);if(a=="known")xp(10,"k"+u[0]);if(a=="done"||a=="known")fl=u[0];mark();save();learn()};box.appendChild(d)});
+if(hl)setTimeout(()=>$("#u"+hl)?.scrollIntoView({behavior:"smooth",block:"center"}),50)}
+$$("[data-sec]").forEach(b=>b.onclick=()=>{sec=b.dataset.sec;learn()});$$("[data-sub]").forEach(b=>b.onclick=()=>{sub=b.dataset.sub;learn()});
+function cnt(){const m={};S.j.forEach(j=>j.u&&(m[j.u]=(m[j.u]||0)+1));return m}
+function route(t,s){let b=null,bs=0;U.filter(u=>u[1]==s).forEach(u=>{const n=(t.match(new RegExp(u[7],"gi"))||[]).length;if(n>bs){bs=n;b=u[0]}});return b}
+function opts(){const s=$("#jsec").value;$("#junit").innerHTML='<option value="">Auto-detect unit</option>'+U.filter(u=>u[1]==s).map(u=>`<option value="${u[0]}">${u[2]}</option>`).join("")}
+$("#jsec").onchange=opts;opts();
+function shrink(f){return new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,600/i.width),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.6))};i.src=URL.createObjectURL(f)})}
+async function setImg(f){if(!f)return;pend=await shrink(f);$("#jprev").innerHTML=`<img class="t" src="${pend}">`}
+$("#jfile").onchange=e=>setImg(e.target.files[0]);
+addEventListener("paste",e=>{const f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith("image/"));if(f&&$("#journal").classList.contains("on")){e.preventDefault();setImg(f)}});
+$("#jadd").onclick=()=>{const t=$("#jtext").value.trim();if(!t&&!pend){toast("Add the question text or a screenshot first.");return}
+const s=$("#jsec").value;S.j.unshift({d:new Date().toLocaleDateString(),s,sc:$("#jscore").value,t,n:$("#jnote").value,img:pend,u:$("#junit").value||route(t,s)});pend=null;
+["#jtext","#jnote"].forEach(i=>$(i).value="");$("#jprev").innerHTML="";xp(10);mark();save();jr();toast("Logged. Reviewing mistakes is the fastest way to improve.")};
+function jr(){cards();const m=cnt(),top=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,4),r=$("#recs");r.innerHTML="";
+if(top.length){const c=document.createElement("div");c.className="c";c.innerHTML="<h3>Your focus list</h3>";
+top.forEach(([id,n])=>{const u=uid(id),p=document.createElement("p");p.innerHTML=`<b>${u[2]}</b>: ${n} missed${S.st[id]=="known"?' <span class="chip" style="background:var(--warn);color:#fff">you skipped this: revisit?</span>':""} `;
+const b=document.createElement("button");b.textContent="Go to unit";b.onclick=()=>go("learn",u[1],id);p.appendChild(b);c.appendChild(p)});r.appendChild(c)}
+const L=$("#jlist");L.innerHTML="";if(!S.j.length)L.innerHTML='<div class="c" style="text-align:center"><h3>Your journal is empty</h3><p class="m">After a practice test in Bluebook, log what you missed here. Each entry is routed to the unit that fixes it.</p></div>';S.j.forEach((j,i)=>{const d=document.createElement("div");d.className="c";const u=j.u&&uid(j.u);
+const h=document.createElement("div");h.className="m";h.textContent=`${j.d} · ${j.s=="E"?"English":"Math"}${j.sc?" · score "+j.sc:""}${u?" → "+u[2]:" → (no match, pick a unit)"}`;d.appendChild(h);
+if(j.t){const p=document.createElement("p");p.textContent=j.t;d.appendChild(p)}
+if(j.n){const p=document.createElement("p");p.className="m";p.textContent="Why: "+j.n;d.appendChild(p)}
+if(j.img){const im=new Image();im.src=j.img;im.className="t";d.appendChild(im)}
+const x=document.createElement("div");x.className="r";if(u){const b=document.createElement("button");b.textContent="Study this unit";b.onclick=()=>go("learn",u[1],u[0]);x.appendChild(b)}
+const a=document.createElement("button");a.textContent="Ask Mentor why I missed it";a.onclick=()=>{go("mentor");ask("I missed this "+(j.s=="E"?"English":"Math")+" question. Explain it and the underlying rule:\n"+(j.t||"(screenshot, I can’t paste it)")+"\nMy note: "+(j.n||"none"))};x.appendChild(a);
+const del=document.createElement("button");del.textContent="Delete";del.onclick=()=>{S.j.splice(i,1);save();jr()};x.appendChild(del);d.appendChild(x);L.appendChild(d)})}
+/* regression */
+function solve(A,b){const n=b.length;for(let i=0;i<n;i++){let m=i;for(let k=i+1;k<n;k++)if(Math.abs(A[k][i])>Math.abs(A[m][i]))m=k;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];
+for(let k=i+1;k<n;k++){const f=A[k][i]/A[i][i];for(let j=i;j<n;j++)A[k][j]-=f*A[i][j];b[k]-=f*b[i]}}
+const x=Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=b[i];for(let j=i+1;j<n;j++)s-=A[i][j]*x[j];x[i]=s/A[i][i]}return x}
+function poly(xs,ys,d){const A=[],b=[];for(let i=0;i<=d;i++){A.push([]);b.push(ys.reduce((s,y,k)=>s+y*xs[k]**i,0));for(let j=0;j<=d;j++)A[i].push(xs.reduce((s,x)=>s+x**(i+j),0))}return solve(A,b).reverse()}
+const f4=n=>(+n.toPrecision(4)).toString();
+$("#fit").onclick=()=>{mark();const P=$("#pts").value.split("\n").map(l=>l.split(/[,\s]+/).map(Number)).filter(p=>p.length>=2&&p.every(isFinite));const m=$("#mod").value,o=$("#out");
+if(P.length<(m=="quad"?3:2)){o.textContent="Need more points.";return}let xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),f,eq;
+try{if(m=="lin"){const[a,b]=poly(xs,ys,1);f=x=>a*x+b;eq=`y = ${f4(a)}x + ${f4(b)}`}
+else if(m=="quad"){const[a,b,c]=poly(xs,ys,2);f=x=>a*x*x+b*x+c;eq=`y = ${f4(a)}x² + ${f4(b)}x + ${f4(c)}`}
+else{if(ys.some(y=>y<=0))throw"Exponential needs all y > 0.";const[k,l]=poly(xs,ys.map(Math.log),1),a=Math.exp(l),b=Math.exp(k);f=x=>a*b**x;eq=`y = ${f4(a)} · ${f4(b)}^x`}}catch(e){o.textContent=e;return}
+const mu=ys.reduce((s,y)=>s+y,0)/ys.length,r2=1-ys.reduce((s,y,i)=>s+(y-f(xs[i]))**2,0)/ys.reduce((s,y)=>s+(y-mu)**2,0),px=parseFloat($("#px").value);
+o.textContent=`${eq}   R² = ${f4(r2)}${isFinite(px)?`   → at x=${px}, y ≈ ${f4(f(px))}`:""}`;
+const c=$("#cv"),g=c.getContext("2d"),W=c.width,H=c.height,st=getComputedStyle(document.documentElement),x0=Math.min(...xs),x1=Math.max(...xs),ex=[...ys,f(x0),f(x1)],y0=Math.min(...ex),y1=Math.max(...ex),
+X=x=>30+(x-x0)/((x1-x0)||1)*(W-60),Y=y=>H-25-(y-y0)/((y1-y0)||1)*(H-50);g.clearRect(0,0,W,H);g.strokeStyle=st.getPropertyValue("--pri");g.lineWidth=2;g.beginPath();
+for(let i=0;i<=100;i++){const x=x0+(x1-x0)*i/100;i?g.lineTo(X(x),Y(f(x))):g.moveTo(X(x),Y(f(x)))}g.stroke();g.fillStyle=st.getPropertyValue("--warn");xs.forEach((x,i)=>{g.beginPath();g.arc(X(x),Y(ys[i]),5,0,7);g.fill()});
+if(r2>.97)pop("Excellent fit: R² above 0.97.")};
+/* mentor */
+let hist=[];
+function ctx(){const st=U.map(u=>`${u[0]} ${u[2]} (impact ${u[3]}): ${S.st[u[0]]||"todo"}`).join("; "),m=Object.entries(cnt()).map(([k,v])=>`${uid(k)[2]}: ${v}`).join("; ");
+return `Student first name: ${S.name||"unknown"}\nGoal: ${gl()}\nProgress: ${st}\nMistakes logged by unit: ${m||"none"}\nRecent scores: ${S.j.filter(j=>j.sc).slice(0,4).map(j=>(j.s=="E"?"English ":"Math ")+j.sc).join(", ")||"none"}`}
+function bub(t,c){const d=document.createElement("div");d.className="msg "+c;d.textContent=t;$("#chat").appendChild(d);d.scrollIntoView({block:"nearest"});return d}
+function toMsgs(){return hist.slice(-12).map(h=>h.startsWith("Student: ")?{role:"user",content:h.slice(9)}:{role:"assistant",content:h.slice(8)})}
+async function ask(q){if(!q)return;mark();bub(q,"u");hist.push("Student: "+q);const a=bub("Thinking","a typing");let t=null;
+try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({context:ctx(),messages:toMsgs()})});if(r.ok)t=(await r.json()).text}catch(e){}
+a.classList.remove("typing");if(t){a.textContent=t;hist.push("Mentor: "+t);$("#eng").textContent="Powered by Claude"}else a.textContent="The AI Mentor can’t connect right now. Please try again in a moment. Your curriculum and journal still work."}
+$("#ms").onclick=()=>{const v=$("#mi").value.trim();$("#mi").value="";ask(v)};$("#mi").onkeydown=e=>e.key=="Enter"&&$("#ms").click();$$("[data-q]").forEach(b=>b.onclick=()=>ask(b.dataset.q));
+bub((S.name?"Hi "+S.name+", ":"Hello, ")+"I’m your ATLAS Mentor. Tell me your target score and test date, or ask me what to study next.","a");
+const QS=[["A journey of a thousand miles begins with a single step.","Lao Tzu"],["It does not matter how slowly you go as long as you do not stop.","Confucius"],["Mistakes are the portals of discovery.","James Joyce"],["Energy and persistence conquer all things.","Benjamin Franklin"],["Success is the sum of small efforts, repeated day in and day out.","Robert Collier"],["The only way to do great work is to love what you do.","Steve Jobs"],["Fall seven times, stand up eight.","Japanese proverb"],["Well begun is half done.","Proverb"]];
+const TP=["The digital SAT is adaptive: your first module in each section shapes how hard the second one is, so bring your best focus to module one.","There is no penalty for wrong answers. Never leave a question blank.","You can flag a question and return to it within the same module. Don’t sink three minutes into one problem.","The Desmos graphing calculator is built into the whole Math section. Practice with it so it feels automatic.","Reading and Writing questions are short, each with its own brief passage. Read for what the question asks, not for everything.","Eliminating even one answer choice improves your odds. Cross out what is definitely wrong first.","Review each mistake within 24 hours, while you still remember your reasoning.","Rehearse in Bluebook, College Board’s official testing app, so test-day navigation is familiar.","Prefer a wrong answer you can explain over a right answer you guessed: understanding is what lasts."];
+let qo=0;
+function tk(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function mark(){S.days=S.days||[];const t=tk();if(!S.days.includes(t)){S.days.push(t);save();xp(15)}}
+function cards(){const D=S.days||[],d=new Date();let st=0,sp="";if(!D.includes(tk(d)))d.setDate(d.getDate()-1);while(D.includes(tk(d))){st++;d.setDate(d.getDate()-1)}
+for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);sp+=`<span class="dot${D.includes(tk(x))?" f":""}">${"SMTWTFS"[x.getDay()]}</span>`}
+const n=Math.floor(Date.now()/864e5),q=QS[(n+qo)%QS.length],p=TP[n%TP.length];
+$("#studied").innerHTML=`<span class="lb">Days studied</span><div class="bn">${D.length}</div><div class="m">${st>1?st+"-day streak. Keep it alive.":st==1?"Streak started. Come back tomorrow.":"Study today to start a streak."}</div><div class="strip">${sp}</div>`;
+$("#quote").innerHTML=`<span class="lb">Quote of the day</span><p class="qt">“${q[0]}”</p><div class="m">${q[1]}</div><div class="r"><button data-act="q">Another</button></div>`;
+$("#tip").innerHTML=`<span class="lb">SAT tip of the day</span><p style="margin:4px 0 0">${p}</p>`;
+$("#tip2").innerHTML=`<span class="lb">Quick SAT tip</span><p style="margin:4px 0 0">${TP[(n+4)%TP.length]}</p>`;
+$("#tip3").innerHTML=`<p class="qt">“${QS[2][0]}”</p><div class="m">${QS[2][1]}</div>`}
+const SD=[["2027-03-06","March 6, 2027"],["2027-05-01","May 1, 2027"],["2027-06-05","June 5, 2027"],["2027-08-28","August 28, 2027 (anticipated)"],["2027-09-18","September 18, 2027 (anticipated)"],["2027-10-09","October 9, 2027 (anticipated)"],["2027-11-06","November 6, 2027 (anticipated)"],["2027-12-04","December 4, 2027 (anticipated)"],["2028-03-04","March 4, 2028 (anticipated)"],["2028-05-06","May 6, 2028 (anticipated)"],["2028-06-03","June 3, 2028 (anticipated)"]];
+const L={
+E1:[`<p>A complete sentence needs a <b>subject</b>, a <b>verb</b>, and a complete thought. Each such unit is an <i>independent clause</i>. The SAT tests how you join or separate them.</p><ul><li><b>Three correct ways to join two independent clauses:</b> a period, a semicolon, or a comma + FANBOYS (for, and, nor, but, or, yet, so).</li><li><b>Colon:</b> must follow a complete sentence; what follows can be a list, explanation or example.</li><li><b>Errors:</b> a <i>comma splice</i> (two sentences joined by only a comma), a <i>run-on</i> (no punctuation), a <i>fragment</i> (missing subject, verb or complete thought, often starting with although, because, which).</li></ul><div class="ex"><b>Worked example:</b> “The museum closed early, we left.” Both sides stand alone, so the comma splice needs a period, a semicolon, or “, so”.</div>`,
+[["Which choice correctly completes the sentence?\nThe experiment failed ___ the team revised its method.",["; the team revised","the team revised",", the team revised",", however the team revised"],"Two independent clauses can be joined by a semicolon. A bare comma makes a comma splice, and “however” mid-clause needs a semicolon before it and a comma after."],
+["Maria studied for hours ___ she felt prepared on test day.",[", so",", she","; so, she"," she"],"Comma + FANBOYS (“so”) correctly joins two independent clauses."],
+["The recipe requires three ingredients ___ flour, sugar, and eggs.",[":",";",", that is","are"],"A colon after a complete sentence introduces a list. A semicolon must be followed by an independent clause."],
+["Which of the following is a sentence fragment?",["Although the storm had passed.","The storm had passed.","Rain fell all night.","We stayed inside."],"“Although” makes the clause dependent: it can’t stand alone."],
+["Which choice contains a comma splice?",["She left early, the road was icy.","She left early; the road was icy.","She left early because the road was icy.","She left early. The road was icy."],"Two independent clauses are joined by only a comma."]]],
+E2:[`<p>The verb must agree with its <b>subject</b>, and tenses must make logical sense together.</p><ul><li><b>Cross out interrupters.</b> Prepositional phrases (of, in, for) and phrases set off by commas never contain the subject.</li><li>Subjects joined by <b>and</b> are plural. With <b>or / nor</b>, the verb agrees with the nearer subject.</li><li>Singular: each, every, either, neither, everyone, and collective nouns (team, collection, committee).</li><li><b>Tense:</b> keep it consistent unless the time changes. Use <i>had + past participle</i> for an earlier past action.</li></ul><div class="ex"><b>Example:</b> “The box of old photographs <u>is</u> missing.” The subject is “box”, not “photographs”.</div>`,
+[["The collection of rare coins ___ displayed in the lobby.",["is","are","were","be"],"The subject is “collection” (singular). “Of rare coins” is a prepositional phrase."],
+["Neither the manager nor the employees ___ aware of the change.",["were","was","is","has been"],"With “neither/nor”, the verb agrees with the nearer subject, “employees” (plural)."],
+["By the time the rescue team arrived, the hikers ___ for two days.",["had been waiting","waited","have waited","wait"],"Past perfect shows an action completed before another past action."],
+["Each of the students ___ required to submit a project.",["is","are","were","have been"],"“Each” is singular."],
+["Yesterday, Lena opened the box and ___ a handwritten letter.",["found","finds","has found","finding"],"The past-tense “opened” sets the tense; keep it consistent."]]],
+E3:[`<p>Four punctuation and clarity skills show up constantly.</p><ul><li><b>Commas:</b> separate items in a list, follow introductory phrases, and come in <b>pairs</b> around nonessential information. Never place a single comma between a subject and its verb.</li><li><b>its / it’s:</b> “its” is possessive; “it’s” means “it is”.</li><li><b>Possessives:</b> student’s (one), students’ (many). Plurals take no apostrophe.</li><li><b>Modifiers:</b> an opening phrase must describe the noun right after the comma. “Walking to school, the rain started” is wrong; the rain isn’t walking.</li></ul><div class="ex"><b>Test:</b> remove the nonessential phrase. If the sentence still makes sense, wrap it in commas.</div>`,
+[["Which choice uses commas correctly?",["My sister, who lives in Denver, visited.","My sister, who lives in Denver visited.","My sister who lives in Denver, visited.","My sister who lives, in Denver visited."],"The nonessential clause needs a comma on both sides."],
+["The company increased ___ prices last year.",["its","it’s","its’","it"],"“Its” is the possessive form; “it’s” would mean “it is”."],
+["The ___ lockers were repainted over the summer. (The lockers belong to all of the students.)",["students’","student’s","students","studen’ts"],"Plural possessive: students’."],
+["Walking to school, ___",["I got caught in the rain.","the rain began to fall.","my backpack got wet.","a storm approached."],"The modifier “Walking to school” must describe a person, so “I” has to come next."],
+["After the game ___ the team celebrated at a local diner.",[",",";",":","No punctuation"],"A comma follows an introductory phrase."]]],
+E4:[`<p>Transition questions ask for the <b>logical relationship</b> between two ideas. Predict it before you look at the choices.</p><ul><li><b>Contrast:</b> however, but, yet, nevertheless, by contrast, in fact (surprising reversal).</li><li><b>Cause / result:</b> therefore, thus, consequently, as a result.</li><li><b>Example:</b> for example, for instance.</li><li><b>Addition / similarity:</b> moreover, furthermore, also, likewise, similarly.</li></ul><p><b>Rhetorical synthesis</b> gives bulleted notes and a goal. Choose the sentence that uses <i>only the relevant</i> notes and accomplishes the stated goal.</p>`,
+[["Solar panels are costly to install. ___, they lower electricity bills for decades.",["However","Therefore","Similarly","For instance"],"The second sentence contrasts with the cost."],
+["The first trial showed no effect. ___, the second trial, with a larger sample, showed a clear one.",["By contrast","Likewise","Consequently","In addition"],"The trials produced opposite outcomes."],
+["Many birds migrate long distances. ___, the Arctic tern travels nearly from pole to pole.",["For example","However","Nevertheless","As a result"],"The tern is a specific example of long-distance migration."],
+["The bridge was inspected and found unsafe. ___, it was closed to traffic.",["Therefore","Instead","Meanwhile","Still"],"Closing the bridge is the result of the inspection."],
+["Notes: A study of 24 participants found improved memory. Participants all came from one university. The authors urge replication.\nGoal: emphasize that the study’s sample was limited.",["Although it found improved memory, the study involved only 24 participants, so its authors urge replication.","The study found improved memory in participants.","Researchers study memory and how it improves.","The participants attended one university."],"It states the finding and highlights the small sample, which is the goal."]]],
+E5:[`<p>These questions test whether you can pick the word whose meaning and tone fit the sentence’s clues.</p><ul><li><b>Cover the blank and predict</b> your own word first, then match it to a choice.</li><li>Find the <b>clue</b>: a contrast word (despite, although) flips meaning; a restatement (that is, so) repeats it.</li><li>Don’t pick the fanciest word. The answer is the one the sentence logically demands.</li><li>For “most nearly means” questions, replace the word with each choice and test it in the sentence.</li></ul><div class="ex"><b>Example:</b> “Despite its dull reputation, the lecture was surprisingly ___.” “Despite” signals a reversal of “dull”: engaging.</div>`,
+[["The scientist’s explanation was so ___ that even beginners grasped it immediately.",["lucid","convoluted","ambiguous","esoteric"],"“Even beginners grasped it” signals clarity."],
+["Despite its reputation for being dull, the lecture was surprisingly ___, holding the audience’s attention throughout.",["engaging","tedious","lengthy","sparse"],"“Despite” reverses “dull”."],
+["The mayor’s ___ response avoided answering the question directly.",["evasive","candid","thorough","prompt"],"Avoiding a direct answer is evasive."],
+["Because the data were ___, the researchers hesitated to draw firm conclusions.",["preliminary","conclusive","extensive","unanimous"],"Hesitation signals the data weren’t yet complete."],
+["The novelist’s prose is notably spare, using no unnecessary words. As used here, “spare” most nearly means",["unadorned","leftover","generous","extra"],"The following phrase defines it: no unnecessary words."]]],
+E6:[`<p>You’ll be given a <b>claim</b> and asked which evidence supports (or weakens) it, often from a quote, table or graph.</p><ul><li><b>Underline the exact claim.</b> The right answer addresses <i>all</i> of it, no more and no less.</li><li>Avoid choices that are true but irrelevant, or that only partly match.</li><li>To <b>weaken</b>, find evidence that contradicts the claim or offers a competing explanation.</li><li>For graphs and tables, check labels, units and the specific values the claim mentions.</li></ul><div class="ex"><b>Example:</b> Claim: “parks reduce stress.” Best support: lower stress scores near parks, not “parks are popular”.</div>`,
+[["Claim: Urban green spaces improve residents’ mental well-being. Which finding most directly supports it?",["Residents living within 300 m of a park reported lower stress scores than those living farther away.","City parks cost millions of dollars to maintain.","Parks are popular on weekends.","Many cities have added parks since 1990."],"Only this finding links parks to well-being."],
+["A student hypothesizes that blue light makes plants grow taller. Which result would most weaken it?",["Plants under blue and white light grew the same height.","Plants under blue light grew 20% taller.","Blue-light plants had more leaves.","Light was measured in lux."],"Equal growth contradicts the hypothesis."],
+["Table (hours slept → mean test score): 5 h → 68; 7 h → 79; 9 h → 85. Which statement best supports the claim that more sleep is associated with higher scores?",["Mean scores rose from 68 at 5 hours to 85 at 9 hours.","At 5 hours the mean score was 68.","Scores were out of 100.","Nine hours is more than seven."],"It cites the trend across the data."],
+["A historian argues the treaty was unpopular. Which evidence best supports this?",["Petitions against the treaty gathered over 200,000 signatures within a month.","Newspapers covered the signing extensively.","The treaty was signed in spring.","Several diplomats attended the ceremony."],"Mass petitions show public opposition."],
+["Which finding would most strengthen the claim that remote work raises productivity?",["In a randomized trial, remote workers completed 13% more tasks than office workers.","Remote employees spent less time commuting.","Many workers prefer remote jobs.","Offices are expensive to rent."],"Direct, controlled evidence of output."]]],
+E7:[`<p>These questions test reading for the <b>big picture</b> and what logically follows.</p><ul><li><b>Central idea:</b> the statement the whole passage supports, not a single detail.</li><li><b>Inference:</b> must be strongly implied by the text. Prefer modest, directly supported answers; extreme words (always, never, proves) are usually traps.</li><li><b>Function:</b> ask “what job does this sentence do?” (introduce a contrast, give an example, concede a point).</li><li><b>Cross-text:</b> summarize each author’s position in a few words, then compare.</li></ul>`,
+[["Octopuses solve puzzles, escape enclosures, and use tools such as coconut shells for shelter. These behaviors have led some researchers to reconsider long-held assumptions about invertebrate intelligence. Which choice best states the main idea?",["Octopus behavior challenges assumptions about invertebrate intelligence.","Octopuses are the largest invertebrates.","Coconut shells make useful shelters.","Researchers dislike old assumptions."],"The passage’s point is the reconsideration of assumptions."],
+["Though the café had earned rave reviews, the owner noticed that Tuesday afternoons remained nearly empty. She began offering a half-price pastry deal at that hour. What can be inferred?",["She hopes to attract customers during a slow period.","The reviews were false.","The café lacks pastries.","The café is closed Tuesdays."],"The deal targets the slow hour."],
+["Studies show people who take short walks after meals have lower blood sugar. A doctor might therefore advise patients with diabetes to",["walk briefly after eating","skip meals","increase sugar intake","stop exercising"],"It follows directly from the finding."],
+["Text 1: Social media has eroded attention spans. Text 2: Evidence that attention spans have shrunk is thin; most studies rely on self-reports. How would Text 2’s author likely respond to Text 1?",["By questioning whether its claim is well supported","By agreeing completely","By proposing a ban on social media","By citing a new app"],"Text 2 questions the strength of the evidence."],
+["A passage describes the popular belief that crime is rising, then states “Yet the data tell a different story” and presents declining statistics. The sentence primarily serves to",["introduce a contrast with a widely held belief","conclude the passage","define a key term","offer a personal anecdote"],"“Yet” signals a contrast with the belief."]]],
+E8:[`<p>Last priority, but useful for decoding unfamiliar words. Learn roots and you can guess hundreds of words.</p><ul><li><b>bene</b> good · <b>mal</b> bad · <b>chron</b> time · <b>ver</b> true · <b>dict</b> say · <b>spec</b> look</li><li><b>port</b> carry · <b>rupt</b> break · <b>cred</b> believe · <b>gen</b> birth or kind · <b>inter</b> between</li><li>Prefixes <b>in-, un-, im-, a-</b> often mean “not”.</li></ul><div class="ex"><b>Example:</b> in + cred + ulous → “not believing”: skeptical.</div><p>Always confirm with context; roots are a clue, not proof.</p>`,
+[["Based on its roots (bene = good), “benevolent” most likely means",["kindly","hostile","timid","wealthy"],"bene = good."],
+["“Chronological” describes events arranged by",["time","size","importance","color"],"chron = time."],
+["“Incredulous” most likely means",["unwilling to believe","trusting","angry","sleepy"],"in- (not) + cred (believe)."],
+["The word “interrupt” (inter = between, rupt = break) means to",["break in on something","carry across","look closely","say aloud"],"“Break between.”"],
+["“Veracity” most nearly means",["truthfulness","speed","wealth","generosity"],"ver = true."]]],
+M1:[`<p>Linear relationships are the highest-yield math topic.</p><ul><li><b>Slope-intercept:</b> y = mx + b. m is the rate of change; b is the starting value (y-intercept).</li><li><b>Slope:</b> m = (y₂ − y₁) / (x₂ − x₁).</li><li><b>Solve equations</b> by undoing operations in reverse order; do the same thing to both sides.</li><li><b>Systems:</b> use substitution or elimination. Same slope + different intercepts = no solution; identical lines = infinitely many.</li><li><b>Word problems:</b> “per” signals the slope; a flat fee is the intercept.</li></ul><div class="ex"><b>Example:</b> x + y = 10 and x − y = 4. Add the equations: 2x = 14, so x = 7, y = 3.</div>`,
+[["Solve for x: 3x + 7 = 25",["6","4","8","10.67"],"3x = 18, so x = 6."],
+["What is the slope of the line through (1, 3) and (3, 11)?",["4","2","8","1/4"],"(11 − 3) / (3 − 1) = 4."],
+["If x + y = 10 and x − y = 4, what is x?",["7","3","6","14"],"Adding gives 2x = 14, so x = 7."],
+["For what value of k does the system 2x + 3y = 6 and 4x + 6y = k have infinitely many solutions?",["12","6","3","24"],"The second equation must be exactly double the first: k = 12."],
+["A gym charges a $25 sign-up fee plus $30 per month. Which equation gives total cost C after m months?",["C = 30m + 25","C = 25m + 30","C = 55m","C = 30m − 25"],"$30 per month is the slope; $25 is the starting fee."]]],
+M2:[`<p>The digital SAT includes a built-in <b>Desmos</b> graphing calculator for the entire Math section. It turns many algebra problems into a few clicks.</p><ul><li><b>Solve by graphing:</b> enter each side of an equation as its own line and click the intersection.</li><li><b>Tables and regression:</b> enter data, then type <code>y₁~mx₁+b</code> (or a quadratic or exponential form) to get a best-fit model and R².</li><li><b>Sliders</b> let you vary a parameter and watch the graph respond.</li><li>Click vertices, zeros and intercepts to read exact coordinates.</li></ul><p>Use the <b>Desmos Lab</b> in the Math tab to practice regression.</p>`,
+[["To solve 2x + 1 = −x + 7 using Desmos, you should",["graph y = 2x + 1 and y = −x + 7 and read the x-coordinate of the intersection","graph only y = 2x + 1","enter the numbers in a table only","run an exponential regression"],"The intersection gives the solution (x = 2)."],
+["Which R² value indicates the strongest linear fit?",["0.98","0.55","0.12","−0.9"],"R² closer to 1 means a better fit (and R² can’t be negative)."],
+["A regression gives y = 2.4x + 5 for hours studied (x) versus score (y). What does 2.4 represent?",["the predicted score increase for each extra hour","the score at zero hours","the R² value","the number of data points"],"The slope is the rate of change."],
+["A slider in Desmos is most useful for",["varying a parameter and seeing how the graph changes","deleting an expression","printing a graph","exporting data"],"Sliders animate a parameter."],
+["To find where a parabola crosses the x-axis in Desmos, you can",["click the zeros shown on the graph","only use algebra","use a table","use regression"],"Desmos marks and labels zeros when you tap them."]]],
+M3:[`<p>These word-problem skills are heavily tested.</p><ul><li><b>Percent change:</b> increase by p% → multiply by (1 + p/100); decrease by p% → multiply by (1 − p/100). Chain multipliers; never add percents.</li><li><b>Ratios:</b> split a total using the sum of parts. A 3 : 5 ratio of 40 splits into 15 and 25.</li><li><b>Rates:</b> rate = amount ÷ time. Keep units labeled.</li><li><b>Unit conversion:</b> multiply by fractions equal to 1, canceling units.</li></ul><div class="ex"><b>Example:</b> 25% up then 25% down: ×1.25 ×0.75 = ×0.9375, not back to the start.</div>`,
+[["What is 20% of 150?",["30","20","45","75"],"0.20 × 150 = 30."],
+["A price of $80 rises 25%, then falls 25%. What is the final price?",["$75","$80","$85","$70"],"80 × 1.25 = 100; 100 × 0.75 = 75."],
+["The ratio of boys to girls is 3 : 5 and there are 40 students. How many are boys?",["15","12","24","25"],"3 + 5 = 8 parts; 40 ÷ 8 = 5; 3 × 5 = 15."],
+["A car travels 150 miles in 2.5 hours. What is its average speed?",["60 mph","50 mph","55 mph","65 mph"],"150 ÷ 2.5 = 60."],
+["How many seconds are in 3 hours?",["10,800","180","3,600","18,000"],"3 × 60 × 60 = 10,800."]]],
+M4:[`<p>Data questions reward careful reading more than heavy calculation.</p><ul><li><b>Mean</b> = sum ÷ count. <b>Median</b> = middle value after sorting. Outliers move the mean far more than the median.</li><li><b>Standard deviation</b> measures spread; a larger value means more spread-out data.</li><li><b>Line of best fit:</b> plug x into the equation to predict y. The slope is the predicted change per unit of x.</li><li><b>Two-way tables / probability:</b> probability = favorable ÷ total, where “total” is the group named in the question (“of the athletes…”).</li></ul>`,
+[["What is the mean of 4, 8, 6, 10, 12?",["8","6","10","40"],"Sum 40 ÷ 5 = 8."],
+["What is the median of 3, 9, 4, 15, 7?",["7","9","7.6","4"],"Sorted: 3, 4, 7, 9, 15; the middle is 7."],
+["Which statistic is most affected by an outlier?",["mean","median","interquartile range","mode"],"Every value feeds into the mean."],
+["A line of best fit is y = 1.5x + 10. What is the predicted y at x = 8?",["22","12","20","24"],"1.5 × 8 + 10 = 22."],
+["100 students: 40 play sports, and 25 of those 40 are seniors. If a student who plays sports is chosen at random, what is the probability they are a senior?",["25/40","25/100","40/100","15/40"],"The group is the 40 athletes."]]],
+M5:[`<p>Know the three forms of a quadratic and what each reveals.</p><ul><li><b>Standard</b> ax² + bx + c: y-intercept is c.</li><li><b>Factored</b> a(x − r)(x − s): zeros are r and s.</li><li><b>Vertex</b> a(x − h)² + k: vertex is (h, k); max or min value is k.</li><li><b>Quadratic formula:</b> x = (−b ± √(b² − 4ac)) / 2a. The <b>discriminant</b> b² − 4ac &gt; 0 gives two real solutions, = 0 gives one, &lt; 0 gives none.</li></ul><p>When unsure, graph it in Desmos and click the points you need.</p>`,
+[["What are the solutions of x² − 5x + 6 = 0?",["2 and 3","1 and 6","−2 and −3","−1 and 6"],"(x − 2)(x − 3) = 0."],
+["What is the vertex of y = (x − 3)² + 4?",["(3, 4)","(−3, 4)","(3, −4)","(4, 3)"],"Vertex form gives (h, k) = (3, 4)."],
+["The discriminant of x² + 4x + 5 is 16 − 20 = −4. How many real solutions does it have?",["none","two","one","cannot be determined"],"A negative discriminant means no real solutions."],
+["What is the y-intercept of y = x² − 6x + 8?",["8","−6","2","4"],"The y-intercept is the constant term."],
+["What is the maximum value of y = −2x² + 8?",["8","0","2","−2"],"The parabola opens downward with vertex (0, 8)."]]],
+M6:[`<p>Exponential models grow or decay by a <b>constant factor</b>.</p><ul><li><b>y = a·bˣ:</b> a is the starting value, b is the growth factor per step. If b &gt; 1 it’s growth; if 0 &lt; b &lt; 1 it’s decay. The rate is |b − 1|.</li><li>“Doubles every 3 years” → y = a·2^(t/3).</li><li><b>Compound interest:</b> A = P(1 + r/n)^(nt).</li><li><b>Function notation:</b> f(4) means “substitute 4 for x”.</li></ul><div class="ex"><b>Example:</b> f(x) = 100(0.9)ˣ loses 10% each step.</div>`,
+[["f(x) = 500(1.04)ˣ models growth over x years. What is the annual growth rate?",["4%","1.04%","104%","0.4%"],"b = 1.04 means 4% growth."],
+["A population of 200 doubles every 3 years. What is it after 9 years?",["1600","600","800","1800"],"9 years = 3 doublings: 200 × 2³."],
+["f(x) = 100(0.9)ˣ represents",["10% decay per step","10% growth per step","90% growth per step","90% decay per step"],"0.9 = 1 − 0.10."],
+["If f(x) = 3x + 2, what is f(4)?",["14","9","12","24"],"3(4) + 2 = 14."],
+["$1,000 earns 5% interest compounded annually. What is the value after 2 years?",["$1,102.50","$1,100","$1,105","$1,200"],"1000 × 1.05² = 1102.50."]]],
+M7:[`<p>Geometry questions give a reference sheet, but know the essentials.</p><ul><li><b>Pythagorean theorem:</b> a² + b² = c². Common triples: 3-4-5, 5-12-13, 8-15-17.</li><li><b>Right-triangle trig (SOHCAHTOA):</b> sin = opp/hyp, cos = adj/hyp, tan = opp/adj. sin(θ) = cos(90° − θ).</li><li><b>Circles:</b> area πr², circumference 2πr.</li><li><b>Similar figures:</b> sides scale by the same ratio; areas scale by the ratio squared.</li><li><b>Volumes:</b> cylinder πr²h, sphere ⁴⁄₃πr³.</li></ul>`,
+[["A right triangle has legs 6 and 8. What is the hypotenuse?",["10","12","14","48"],"6-8-10 is a multiple of 3-4-5."],
+["What is the area of a circle with radius 5?",["25π","10π","5π","50π"],"πr² = 25π."],
+["In a right triangle, sin θ = 3/5. What is cos θ?",["4/5","3/4","5/3","3/5"],"The sides are 3-4-5, so adj = 4."],
+["Two triangles are similar. The smaller has perimeter 20 and corresponding sides 4 and 6. What is the larger triangle’s perimeter?",["30","24","28","36"],"Scale factor 6/4 = 1.5; 20 × 1.5 = 30."],
+["What is the volume of a cylinder with radius 2 and height 5?",["20π","10π","40π","100π"],"πr²h = π(4)(5)."]]],
+M8:[`<p>Lowest priority, but these appear in harder modules.</p><ul><li><b>Radical equations:</b> isolate the radical, square both sides, then <b>check every answer</b> in the original equation for extraneous solutions.</li><li><b>Complex numbers:</b> i² = −1. Multiply like binomials, then replace i².</li><li><b>Remainder theorem:</b> the remainder of P(x) ÷ (x − a) is P(a).</li><li><b>Rational expressions:</b> factor, cancel common factors, and note excluded values.</li></ul>`,
+[["Solve √(x + 3) = 5.",["22","2","8","28"],"Square both sides: x + 3 = 25."],
+["What is (2 + 3i)(1 − i)?",["5 + i","−1 + i","5 − i","2 − 3i"],"2 − 2i + 3i − 3i² = 5 + i."],
+["Solving √(x + 2) = x yields x = 2 and x = −1. Which is extraneous?",["−1","2","both","neither"],"√1 = 1, not −1."],
+["What is the remainder when x² + 3x + 2 is divided by x − 1?",["6","0","2","1"],"P(1) = 1 + 3 + 2 = 6."],
+["Simplify (x² − 9)/(x − 3) for x ≠ 3.",["x + 3","x − 3","x² − 3","3"],"(x − 3)(x + 3)/(x − 3)."]]]};
+let LS=null;
+function ls(id){LS={id,u:uid(id),d:L[id],i:0,sc:0,miss:[]};$("#ls").style.display="grid";lv()}
+function lcl(){$("#ls").style.display="none";learn()}
+function lv(){const{u,d}=LS,c=$("#lsb");c.innerHTML=`<div class="r" style="justify-content:space-between;margin:0"><span class="eyebrow">${u[1]=="E"?"English":"Math"} · ${TIER[u[3]]} priority</span><button id="lx">Close</button></div><h2>${u[2]}</h2><div class="les">${d[0]}</div><div class="hack"><b>Strategy hack</b> · ${u[6]}</div><p class="m">Want a video walkthrough? <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("SAT "+u[2]+" lesson")}">Search video lessons for this topic ↗</a></p><div class="r"><button class="p" id="lp">Start practice (${d[1].length} questions)</button></div>`;
+$("#lx").onclick=lcl;$("#lp").onclick=()=>{LS.i=0;LS.sc=0;LS.miss=[];qv()}}
+function qv(){const{d,i}=LS,c=$("#lsb");if(i>=d[1].length)return lf();const q=d[1][i],n=d[1].length,o=q[1].map((t,k)=>[t,k==0]).sort(()=>Math.random()-.5);
+c.innerHTML=`<div class="dots">Question ${i+1} of ${n}</div><div class="bar"><i style="width:${i/n*100}%"></i></div><h3 id="qt" style="margin:14px 0;white-space:pre-wrap;font-family:inherit;font-weight:600"></h3><div id="qo"></div><div id="qx"></div>`;$("#qt").textContent=q[0];let done=0;const bs=[];
+o.forEach(([t,ok])=>{const b=document.createElement("button");b.className="opt";b.textContent=t;bs.push([b,ok]);b.onclick=()=>{if(done)return;done=1;bs.forEach(([x,k])=>{if(k)x.classList.add("ok")});if(ok)LS.sc++;else{b.classList.add("no");LS.miss.push(i)}
+$("#qx").innerHTML=`<div class="hack"><b>${ok?"Correct.":"Not quite."}</b> <span id="ex"></span></div><div class="r"><button class="p" id="nx">${i+1<n?"Next question":"See results"}</button></div>`;$("#ex").textContent=q[2];$("#nx").onclick=()=>{LS.i++;qv()}};$("#qo").appendChild(b)})}
+function lf(){const{u,d,id}=LS,n=d[1].length,pass=LS.sc>=Math.ceil(n*.8),c=$("#lsb");S.q=S.q||{};const pv=S.q[id]||0;if(S.q[id]==null||LS.sc>S.q[id])S.q[id]=LS.sc;if(LS.sc>pv)xp((LS.sc-pv)*5+(LS.sc==n&&pv<n?20:0));mark();save();
+c.innerHTML=`<h2>${LS.sc} / ${n}</h2><p>${pass?"Strong result. You’ve shown solid command of this unit.":LS.sc>=n/2?"Close. Review the explanations for what you missed, then retake.":"This unit needs more work. Reread the lesson, then try again, or ask the Mentor to walk you through it."}</p><div class="r"><button class="p" id="a1">Retake</button><button id="a2">Review lesson</button>${LS.miss.length?'<button id="a3">Log misses to journal</button>':""}${pass?'<button class="p" id="a4">Mark unit complete</button>':""}<button id="a5">Ask Mentor</button><button id="a6">Close</button></div>`;
+if(pass)pop();if(S.name){const p=c.querySelector("p");p.textContent=(pass?"Great work, ":"Keep going, ")+S.name+". "+p.textContent}$("#a1").onclick=()=>{LS.i=0;LS.sc=0;LS.miss=[];qv()};$("#a2").onclick=lv;$("#a6").onclick=lcl;
+$("#a5").onclick=()=>{lcl();go("mentor");ask("I scored "+LS.sc+"/"+n+" on the practice quiz for “"+u[2]+"”. What should I review, and can you give me a tougher practice question?")};
+if(LS.miss.length)$("#a3").onclick=e=>{LS.miss.forEach(m=>{const q=d[1][m];S.j.unshift({d:new Date().toLocaleDateString(),s:u[1],sc:"",t:q[0]+"\nCorrect answer: "+q[1][0],n:"Missed in ATLAS practice",img:null,u:id})});save();e.target.disabled=true;e.target.textContent="Logged";toast("Misses added to your Mistake Journal.")};
+if(pass)$("#a4").onclick=()=>{S.st[id]="done";xp(50,"d"+id);save();lcl();pop()}}
+const OBS=[
+`<p class="eyebrow">Welcome</p><h2>Welcome to ATLAS</h2><p>ATLAS is a focused SAT preparation system. Instead of teaching topics in textbook order, it ranks every skill by how much it moves your score and starts with the highest-impact ones.</p><ol><li><b>Learn by priority.</b> Units run from Critical to Lowest. Skip any you already command.</li><li><b>Log your mistakes.</b> Every missed question is routed to the unit that fixes it.</li><li><b>Ask your Mentor.</b> An AI tutor sees your progress and tailors its advice.</li></ol><label>What should we call you?</label><input id="gn" placeholder="First name" maxlength="24" autocomplete="given-name">`,
+`<p class="eyebrow">Quick tour</p><h2>Where everything lives</h2><ul><li><b>Home:</b> your target score, days until the test, and a weekly pace.</li><li><b>English and Math:</b> separate curricula ranked by impact, each unit with a written lesson, a five-question practice quiz, a “Skip if…” guide and a strategy hack. The Math tab also contains the <b>Desmos Lab</b>.</li><li><b>Mistake Journal:</b> log a score, paste questions or screenshots, and see which units to study.</li><li><b>AI Mentor:</b> explanations, study plans and encouragement on demand.</li></ul>`,
+`<p class="eyebrow">Your goal</p><h2>Set your target</h2><p class="m">ATLAS uses this to set your pace and mark which units are essential or optional for you.</p><label>Target score (400–1600)</label><input id="gt" type="number" min="400" max="1600" step="10" placeholder="e.g. 1400"><label>Current score (optional)</label><input id="gc" type="number" min="400" max="1600" step="10" placeholder="e.g. 1250"><label>Test date</label><div class="r" style="margin-top:0"><select id="gm"></select><input id="gd" type="date" style="flex:1"></div><p class="m">Dates follow College Board’s published schedule (2027–28 dates are anticipated; confirm when you register). You can also type a custom date.</p>`];
+function ob(i){$("#ob").style.display="grid";$("#obs").innerHTML=OBS[i];if(i==0)$("#gn").value=S.name||"";$("#obd").textContent="●".repeat(i+1)+"○".repeat(OBS.length-i-1);const n=$("#obn");n.innerHTML="";
+const bt=(t,c,f)=>{const b=document.createElement("button");b.textContent=t;b.className=c||"";b.onclick=f;n.appendChild(b)};
+bt(i?"Back":"Skip for now","",()=>i?ob(i-1):cl());
+if(i<2)bt("Next","p",()=>{if(i==0){const v=$("#gn").value.trim().slice(0,24);if(v){S.name=v;save()}}ob(i+1)});else{bt("Start studying","p",fin);
+const g=S.g||{},mo=$("#gm"),d0=new Date();mo.innerHTML='<option value="">Choose an official test date…</option>';
+for(const[v,l]of SD)if(new Date(v+"T00:00:00")>=d0.setHours(0,0,0,0))mo.innerHTML+=`<option value="${v}">${l}</option>`;
+mo.onchange=()=>{if(mo.value)$("#gd").value=mo.value};$("#gt").value=g.t||"";$("#gc").value=g.c||"";$("#gd").value=g.d||""}}
+function cl(){S.seen=1;save();$("#ob").style.display="none";home();renderLv();const f=document.querySelector("#chat .msg.a");if(f&&S.name&&!hist.length)f.textContent="Hi "+S.name+", I’m your ATLAS Mentor. Tell me your target score and test date, or ask me what to study next."}
+function fin(){const t=+$("#gt").value,c=+$("#gc").value||"",d=$("#gd").value;if(!(t>=400&&t<=1600)){toast("Enter a target score between 400 and 1600.");return}
+if(!d||new Date(d+"T00:00:00")<new Date().setHours(0,0,0,0)){toast("Choose a test date that hasn’t passed.");return}
+S.g={t,c,d};cl();go("home");pop("Goal set. Let’s get to work.")}
+document.addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.act;if(a=="goal")ob(2);if(a=="tour")ob(0);if(a=="q"){qo++;cards()}});
+let fl=null;
+const LV=[[0,"Rookie"],[100,"Explorer"],[250,"Navigator"],[450,"Cartographer"],[700,"Strategist"],[1000,"Atlas"]];
+function lvl(x){let i=0;LV.forEach((l,k)=>{if(x>=l[0])i=k});return i}
+function xp(n,key){S.xg=S.xg||{};if(key){if(S.xg[key])return;S.xg[key]=1}const a=lvl(S.xp||0);S.xp=(S.xp||0)+n;save();fly("+"+n+" XP");const b=lvl(S.xp);renderLv();if(b>a)setTimeout(()=>pop("Level up! You’re now a "+LV[b][1]+(S.name?", "+S.name:"")+"."),600)}
+function renderLv(){const x=S.xp||0,i=lvl(x),lo=LV[i][0],hi=LV[i+1]?LV[i+1][0]:lo+1;$("#hn").textContent=S.name?"Hi, "+S.name:"Your progress";$("#lvx").textContent=x+" XP";$("#lvn").textContent="Level "+(i+1)+" · "+LV[i][1];$("#lvb").style.width=(LV[i+1]?Math.min(100,(x-lo)/(hi-lo)*100):100)+"%"}
+function fly(t){const e=document.createElement("div");e.className="fly";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1400)}
+function bar(id,p){const e=$(id);e.style.width="0";void e.offsetWidth;e.style.width=p+"%"}
+function cu(e,n,suf){suf=suf||"";if(matchMedia("(prefers-reduced-motion:reduce)").matches){e.textContent=n+suf;return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/800);e.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+document.querySelector(".logo").onclick=()=>pop(S.name?"Hey "+S.name+"! Let’s get after it.":"Let’s get after it.");
+renderLv();
+document.addEventListener("keydown",e=>{const t=e.target,g=t.tagName;
+if(e.isComposing||t.id=="mi")return;
+if($("#ls").style.display=="grid"&&/^[1-4]$/.test(e.key)&&g!="INPUT"&&g!="TEXTAREA"){const o=$$("#qo .opt")[+e.key-1];if(o){o.click();e.preventDefault()}return}
+if(e.key!="Enter"||e.shiftKey||g=="BUTTON"||g=="A")return;
+const clk=b=>{if(b){e.preventDefault();b.click();return 1}};
+if($("#ob").style.display=="grid"){if(g!="TEXTAREA")clk($("#obn .p"));return}
+if($("#ls").style.display=="grid"){clk($("#nx")||$("#lp")||$("#a4")||$("#a1"));return}
+if(g=="TEXTAREA"){if(e.ctrlKey||e.metaKey)clk($("#jadd"));return}
+if(g=="INPUT"||g=="SELECT"){if(t.id=="jscore"){e.preventDefault();$("#jtext").focus()}else if(t.id=="px")clk($("#fit"));return}
+const v=document.querySelector(".v.on");if(!v)return;
+if(v.id=="home")clk($("#next"));
+else if(v.id=="learn"){if(sec=="M"&&sub=="lab")clk($("#fit"));else{const u=U.find(u=>u[1]==sec&&!S.st[u[0]])||U.find(u=>u[1]==sec);e.preventDefault();ls(u[0])}}
+else if(v.id=="journal"){e.preventDefault();$("#jtext").focus()}
+else if(v.id=="mentor"){e.preventDefault();$("#mi").focus()}});
+go("home");if(!S.seen)ob(0);
+</script></body></html>
